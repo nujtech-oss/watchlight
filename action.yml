@@ -1,4 +1,4 @@
-name: Watchlight
+name: Watchlight by Nujtech
 description: Checks AI agent pull requests for leaked secrets, invented packages, risky agent settings and workflows, and hidden Unicode.
 author: Nujtech
 branding:
