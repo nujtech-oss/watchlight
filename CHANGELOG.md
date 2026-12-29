@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Maintenance release. The checks are unchanged; the build tools and the GitHub Actions the project uses are up to date.
+- npm releases are now published straight from GitHub with trusted publishing, so each one carries proof of the commit it was built from.
+
 ## 0.1.0
 
 - First version: GitHub Action, pre-commit hook and `watchlight` CLI.

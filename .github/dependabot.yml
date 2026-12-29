@@ -5,6 +5,13 @@ updates:
     schedule: { interval: weekly }
     groups:
       dev-tools: { dependency-type: development }
+    ignore:
+      # Kept at the oldest version the tool supports, so the type check catches newer APIs.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Vitest 5 needs Node 22; the tool still supports Node 20.
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
