@@ -1,0 +1,64 @@
+# Releases Watchlight when a v* tag is pushed: tests, npm publish with trusted publishing
+# (no token stored), GitHub release, and moves the major tag (v0) so users on @v0 get the fix.
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    # Only the public repository publishes. A tag pushed while the code incubates must not reach npm.
+    if: github.repository == 'nujtech-oss/watchlight'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: git config --global user.email ci@example.com && git config --global user.name CI
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build && git diff --exit-code -- dist
+      - name: Tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+  publish-npm:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write   # npm trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: npm install -g npm@^11.5.1
+      - run: npm ci
+      - run: npm run build
+      - name: Publish to npm (skipped when this version is already there)
+        run: |
+          v="$(node -p "require('./package.json').version")"
+          if npm view "@nujtech/watchlight@$v" version >/dev/null 2>&1; then echo "already on npm"; exit 0; fi
+          npm publish --access public --provenance
+  github-release:
+    needs: verify   # a problem on npm must not hold back the Action
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## "v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
+          test -s notes.md || echo "Watchlight ${GITHUB_REF_NAME}" > notes.md
+      - name: Create the GitHub release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Watchlight ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+      - name: Move the major tag
+        run: |
+          major="${GITHUB_REF_NAME%%.*}"
+          git tag -f "$major" "$GITHUB_REF_NAME"
+          git push -f origin "refs/tags/$major"

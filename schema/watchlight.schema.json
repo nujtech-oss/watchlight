@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watchlight settings (.watchlight.json)",
+  "description": "Settings for Watchlight. Read from the base of each change, so a pull request cannot switch checks off. Comments and trailing commas are allowed.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "failOn": { "enum": ["block", "warn", "never"], "default": "block", "description": "Lowest severity that fails the check. \"never\" reports only." },
+    "ignorePaths": { "type": "array", "items": { "type": "string" }, "description": "Globs no check looks at, such as test/fixtures/**." },
+    "rulesFiles": { "type": "array", "items": { "type": "string" }, "description": "Extra AI rules files to guard for hidden Unicode." },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "secrets": { "type": "boolean", "default": true },
+        "envFiles": { "type": "boolean", "default": true },
+        "packages": { "type": "boolean", "default": true },
+        "unicode": { "type": "boolean", "default": true },
+        "mcp": { "type": "boolean", "default": true },
+        "agentConfig": { "type": "boolean", "default": true },
+        "workflows": { "type": "boolean", "default": true },
+        "installScripts": { "type": "boolean", "default": true },
+        "lockfiles": { "type": "boolean", "default": true }
+      }
+    },
+    "packages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow": { "type": "array", "items": { "type": "string" }, "description": "Names or globs never looked up. Prefix with npm:, pypi:, crates: or go: to limit to one ecosystem." },
+        "minAgeDays": { "type": "number", "minimum": 0, "default": 14 },
+        "minWeeklyDownloads": { "type": "number", "minimum": 0, "default": 50 }
+      }
+    },
+    "allowSecrets": { "type": "array", "items": { "type": "string" }, "description": "Fingerprints of known false alarms, as printed next to each finding." }
+  }
+}

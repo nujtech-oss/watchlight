@@ -1,0 +1,37 @@
+name: Watchlight
+description: Checks AI agent pull requests for leaked secrets, invented packages, risky agent settings and workflows, and hidden Unicode.
+author: Nujtech
+branding:
+  icon: shield
+  color: orange
+inputs:
+  fail-on:
+    description: 'Lowest severity that fails the check: block, warn or never. Defaults to failOn in .watchlight.json, else block.'
+    required: false
+  offline:
+    description: 'Set to "true" to skip package registry lookups.'
+    required: false
+    default: "false"
+  mode:
+    description: '"diff" (default) checks only what the pull request or push changes. "scan" checks every tracked file.'
+    required: false
+    default: diff
+  base:
+    description: 'Base commit or ref to compare against. Defaults to the pull request base or the push''s previous commit.'
+    required: false
+  head:
+    description: 'Head commit or ref. Defaults to the pull request head or the pushed commit.'
+    required: false
+  sarif-file:
+    description: 'Also write a SARIF report to this path, for github/codeql-action/upload-sarif or audit evidence.'
+    required: false
+outputs:
+  blocking:
+    description: 'Number of blocking findings.'
+  warnings:
+    description: 'Number of warnings.'
+  failed:
+    description: '"true" when the check failed.'
+runs:
+  using: node24
+  main: dist/action.js

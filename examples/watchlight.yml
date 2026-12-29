@@ -1,0 +1,13 @@
+# Copy to .github/workflows/watchlight.yml
+name: Watchlight
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  watchlight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: nujtech-oss/watchlight@v0

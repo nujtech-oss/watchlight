@@ -1,0 +1,19 @@
+# Same check, with findings also shown in the repository's Security tab.
+name: Watchlight
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  watchlight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: nujtech-oss/watchlight@v0
+        with:
+          sarif-file: watchlight.sarif
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: watchlight.sarif
+          category: watchlight

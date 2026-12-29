@@ -1,0 +1,9 @@
+# For the pre-commit framework (https://pre-commit.com).
+- id: watchlight
+  name: Watchlight
+  description: Check the staged change for leaked secrets, invented packages and hidden Unicode in AI rules files.
+  entry: watchlight staged
+  language: node
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

@@ -1,0 +1,57 @@
+{
+  "name": "@nujtech/watchlight",
+  "version": "0.1.0",
+  "description": "Checks what your AI agent wrote before it merges: leaked secrets, invented or look-alike packages, risky agent settings and workflows, and hidden Unicode in agent rules files. Free from Nujtech.",
+  "author": "Nujtech",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "watchlight": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js",
+    "schema/watchlight.schema.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "ai agents",
+    "secrets",
+    "slopsquatting",
+    "typosquatting",
+    "pre-commit",
+    "github action",
+    "claude code",
+    "cursor",
+    "copilot",
+    "codex",
+    "mcp",
+    "unicode",
+    "supply chain"
+  ],
+  "scripts": {
+    "build": "esbuild src/cli/main.ts src/cli/action.ts --bundle --platform=node --target=node20 --format=cjs --outdir=dist --entry-names=[name] --legal-comments=none && node tools/shebang.mjs",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "esbuild": "^0.25.12",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nujtech-oss/watchlight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nujtech-oss/watchlight/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/nujtech-oss/watchlight#readme"
+}

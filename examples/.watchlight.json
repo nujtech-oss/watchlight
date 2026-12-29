@@ -1,0 +1,11 @@
+{
+  "failOn": "block",
+  "ignorePaths": ["test/fixtures/**"],
+  "rulesFiles": ["prompts/**/*.md"],
+  "packages": {
+    "allow": ["@acme/*", "go:git.acme.dev/*"],
+    "minAgeDays": 14,
+    "minWeeklyDownloads": 50
+  },
+  "allowSecrets": []
+}

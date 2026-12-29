@@ -1,0 +1,10 @@
+node_modules/
+out/
+*.tgz
+.watchlight-cache.json
+.DS_Store
+
+# Agent context stays local: it is not published with the source.
+CLAUDE.md
+AGENTS.md
+.claude/

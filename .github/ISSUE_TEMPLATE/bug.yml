@@ -1,0 +1,18 @@
+name: Bug, missed problem or false alarm
+description: Watchlight blocked something harmless, missed something, or failed to run
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes: { value: "Please remove every key before you post. To report a way around a check, use a private security report instead." }
+  - type: dropdown
+    id: kind
+    attributes: { label: What kind of problem, options: ["False alarm", "Missed problem", "Failed to run"] }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: Version and how you run it, placeholder: "e.g. 0.1.0, GitHub Action" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "The output, and the smallest file content that shows it" }
+    validations: { required: true }
