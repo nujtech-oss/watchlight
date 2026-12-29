@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<p align="center"><a href="https://www.youtube.com/shorts/kgw8ooiQQ94"><img src="https://raw.githubusercontent.com/nujtech-oss/watchlight/main/images/reel-cover.jpg" alt="Play the Watchlight reel, about 30 seconds" width="220"></a></p>
+
 # Watchlight
 
 Watchlight checks what your AI coding agent wrote before it merges. It runs as a GitHub Action on every pull request and as a pre-commit hook on every commit, and it looks for the things agents get wrong:
