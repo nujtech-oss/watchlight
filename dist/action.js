@@ -832,7 +832,7 @@ var PRODUCT = "Watchlight";
 var CLI = "watchlight";
 var CONFIG_FILE = ".watchlight.json";
 var ALLOW_MARKER = /watchlight:\s*allow/i;
-var VERSION = "0.1.0";
+var VERSION = "0.1.1";
 
 // src/core/scripts.ts
 var LIFECYCLE = ["preinstall", "install", "postinstall", "prepare", "preprepare", "postprepare"];

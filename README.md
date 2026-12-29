@@ -61,7 +61,7 @@ Or with the [pre-commit](https://pre-commit.com) framework:
 ```yaml
 repos:
   - repo: https://github.com/nujtech-oss/watchlight
-    rev: v0.1.0
+    rev: v0.1.1
     hooks:
       - id: watchlight
 ```
